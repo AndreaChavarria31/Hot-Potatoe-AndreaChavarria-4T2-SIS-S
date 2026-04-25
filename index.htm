@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Andrea Chavarria" />
+    <title>Actividad Unidad 2 - Ingeniería de Software</title>
+    
+    <style>
+        :root {
+            --bg-mid-purple: #3a1c6e;
+            --bg-lighter-purple: #6a1b9a;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --text-white: #ffffff;
+            --vibrant-cyan: #30ffff;
+            --vibrant-green: #3fff3f;
+            --vibrant-red: #ff708a;
+            --vibrant-orange: #ffca60;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, var(--bg-lighter-purple) 0%, var(--bg-mid-purple) 100%);
+            background-attachment: fixed;
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background-color: rgba(58, 28, 110, 0.9);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-uni {
+            max-height: 85px;
+            width: auto;
+            margin-right: 30px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+        }
+
+        .header-tag {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* --- TARJETAS CON ICONOS A LA DERECHA --- */
+        .nav-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            align-items: flex-end; /* Alinea el contenido a la derecha */
+            padding: 12px;
+            width: 130px; 
+            height: 110px; 
+            border-radius: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.2);
+            box-shadow: 0 12px 24px rgba(255, 255, 255, 0.2);
+        }
+
+        .card-icon-wrapper {
+            display: flex;
+            justify-content: flex-end; /* Icono a la derecha */
+            align-items: flex-start;    
+            width: 100%;
+        }
+
+        .card-icon {
+            font-size: 36px;
+            filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.4));
+            line-height: 1;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.1;
+            text-align: right; /* Texto alineado a la derecha */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8); 
+        }
+
+        /* Colores de botones */
+        .btn-completar { background: linear-gradient(135deg, #1d2b64 0%, #0f1735 100%); }
+        .btn-ordenar   { background: linear-gradient(135deg, #0e7b81 0%, #063c3f 100%); }
+        .btn-opcion    { background: linear-gradient(135deg, #0a5d9a 0%, #032d4e 100%); }
+        .btn-crucigrama { background: linear-gradient(135deg, #da1f3d 0%, #7d1023 100%); }
+        .btn-relaciona  { background: linear-gradient(135deg, #6e0cda 0%, #3e0582 100%); }
+
+        .btn-completar .card-title { color: var(--vibrant-cyan); }
+        .btn-ordenar .card-title   { color: var(--vibrant-green); }
+        .btn-opcion .card-title    { color: var(--vibrant-cyan); }
+        .btn-crucigrama .card-title { color: var(--vibrant-red); }
+        .btn-relaciona .card-title  { color: var(--vibrant-orange); }
+
+        /* --- CONTENIDO CENTRAL --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .img-papa {
+            max-width: 250px;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .img-papa:active { transform: scale(0.9); }
+
+        @keyframes waving {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-10deg); }
+            40% { transform: rotate(10deg); }
+            60% { transform: rotate(-10deg); }
+            80% { transform: rotate(10deg); }
+        }
+
+        .animate-waving { animation: waving 0.8s ease-in-out; }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 999;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(720deg); }
+        }
+
+        .main-content p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+            text-align: center;
+        }
+
+        .footer {
+            background-color: rgba(58, 28, 110, 0.9);
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="header-tag">Prueba de la segunda unidad - Software</span>
+
+        <div class="header-left">
+            <img src="LogoUni.png" alt="Logo UNI" class="logo-uni">
+            
+            <nav class="nav-container">
+                <a href="LLenadoespaciosVacios.htm" class="nav-card btn-completar">
+                    <div class="card-icon-wrapper"><span class="card-icon">📒</span></div>
+                    <div class="card-title">Completar<br>Oraciones</div>
+                </a>
+                <a href="OrganizarOraciones1.htm" class="nav-card btn-ordenar">
+                    <div class="card-icon-wrapper"><span class="card-icon">📖</span></div>
+                    <div class="card-title">Ordenar<br>Oraciones</div>
+                </a>
+                <a href="QuizOpcionMultiple.htm" class="nav-card btn-opcion">
+                    <div class="card-icon-wrapper"><span class="card-icon">💡</span></div>
+                    <div class="card-title">Opción<br>Múltiple</div>
+                </a>
+                <a href="Crucigrama.htm" class="nav-card btn-crucigrama">
+                    <div class="card-icon-wrapper"><span class="card-icon">🧩</span></div>
+                    <div class="card-title">Crucigrama<br>Interactivo</div>
+                </a>
+                <a href="RelacionConceptos.htm" class="nav-card btn-relaciona">
+                    <div class="card-icon-wrapper"><span class="card-icon">💎</span></div>
+                    <div class="card-title">Relaciona<br>Conceptos</div>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <img src="señorpapa.jpeg" alt="Señor Papa" class="img-papa" id="papaImage">
+        <p>¡Vamos a jugar un poco!</p>
+    </div>
+
+    <div class="footer">
+        <p>Andrea Auxiliadora Chavarria Barboza 4T2-SIS-S</p>
+        <p>Carnet: <strong>2023-0328I</strong> | Ingeniería de Software - UNI</p>
+    </div>
+
+    <script>
+        const papa = document.getElementById('papaImage');
+        const colors = ['#30ffff', '#3fff3f', '#ff708a', '#ffca60', '#ffffff'];
+
+        papa.addEventListener('click', () => {
+            papa.classList.add('animate-waving');
+            setTimeout(() => {
+                papa.classList.remove('animate-waving');
+            }, 800);
+
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        });
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            const size = Math.random() * 8 + 5 + 'px';
+            confetti.style.width = size;
+            confetti.style.height = size;
+            const duration = Math.random() * 3 + 2;
+            confetti.style.animation = `fall ${duration}s linear forwards`;
+            confetti.style.opacity = Math.random();
+            document.body.appendChild(confetti);
+            setTimeout(() => { confetti.remove(); }, duration * 1000);
+        }
+    </script>
+
+</body>
+</html>
